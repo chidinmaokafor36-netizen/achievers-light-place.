@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievers Light Place</title><style>
+:root {
+  --black:#080808;
+  --gold:#d4af37;
+  --white:#fff;
+  --gray:#181818;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px;
+  background:#000;
+  border-bottom:1px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.menu-button {
+  background:none;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:25px;
+  width:45px;
+  height:45px;
+  border-radius:7px;
+}
+.brand {flex:1}
+.brand h2 {color:var(--gold);font-size:17px}
+.brand p {font-size:10px;letter-spacing:2px;margin-top:4px}
+nav {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  background:#111;
+}
+nav button {
+  padding:10px 15px;
+  background:transparent;
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:5px;
+}
+nav button.active {
+  background:var(--gold);
+  color:black;
+}
+.page {display:none;padding:25px 16px;min-height:70vh}
+.page.active {display:block}
+.hero {
+  text-align:center;
+  padding:65px 15px;
+  background:linear-gradient(135deg,#191919,#000);
+  border:1px solid #333;
+  border-radius:12px;
+}
+h1,h2,h3,.gold {color:var(--gold)}
+.hero h1 {font-size:29px;margin-bottom:15px}
+.hero p,.section p {line-height:1.8}
+.section {padding:35px 5px;border-bottom:1px solid #333}
+.section h2 {margin-bottom:15px}
+.card,.product-card {
+  background:var(--gray);
+  border:1px solid #444;
+  padding:20px;
+  border-radius:10px;
+  margin:15px 0;
+}
+.action {
+  background:var(--gold);
+  color:black;
+  border:0;
+  padding:12px 18px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+.product-card h3 {margin-bottom:12px}
+.product-card p {margin-bottom:15px}
+.cart-item {
+  background:var(--gray);
+  padding:15px;
+  margin:12px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-radius:8px;
+}
+.remove {
+  background:#a32121;
+  color:white;
+  border:0;
+  padding:8px;
+  border-radius:5px;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  background:#000;
+  border-top:1px solid var(--gold);
+}
+a {color:var(--gold);text-decoration:none}
+
+/* SIDE MENU */
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:19;
+}
+.overlay.show {display:block}
+.sidebar {
+  position:fixed;
+  top:0;
+  left:-290px;
+  width:270px;
+  height:100%;
+  background:#101010;
+  border-right:2px solid var(--gold);
+  z-index:20;
+  padding:20px;
+  transition:left .3s;
+}
+.sidebar.open {left:0}
+.menu-link {
+  display:block;
+  width:100%;
+  padding:15px;
+  background:none;
+  border:0;
+  border-bottom:1px solid #333;
+  color:white;
+  text-align:left;
+  font-size:16px;
+}
+.close-menu {
+  float:right;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
+}
+
+/* SIGN IN */
+.auth-box {
+  max-width:430px;
+  margin:25px auto;
+  padding:25px;
+  background:var(--gray);
+  border:1px solid var(--gold);
+  border-radius:12px;
+}
+.auth-box h2 {text-align:center;margin-bottom:20px}
+.auth-box input {
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  background:#080808;
+  border:1px solid #555;
+  color:white;
+  border-radius:5px;
+}
+.auth-box button {width:100%;margin-top:12px}
+.auth-box .role-option {margin:10px 0}
+.message {margin-top:15px;line-height:1.5}
+.small {font-size:13px;color:#bbb;margin-top:15px}
+@media(max-width:480px) {
+  .brand h2 {font-size:14px}
+  nav button {padding:9px 12px;font-size:13px}
+}
+</style></head><body><div class="overlay" id="overlay" onclick="closeMenu()"></div><aside class="sidebar" id="sidebar">
+  <button class="close-menu" onclick="closeMenu()">×</button>
+  <h2 style="margin:25px 0;color:var(--gold)">ACHIEVERS MENU</h2>
+  <button class="menu-link" onclick="showPage('signin')">Sign In</button>
+  <button class="menu-link" onclick="showPage('home')">Home</button>
+  <button class="menu-link" onclick="showPage('products')">Products</button>
+  <button class="menu-link" onclick="showPage('cart')">Shopping Cart</button>
+  <hr style="margin:15px 0;border-color:#333">
+  <button class="menu-link" onclick="goSection('about')">About Us</button>
+  <button class="menu-link" onclick="goSection('locations')">Locations</button>
+  <button class="menu-link" onclick="goSection('contact')">Contact</button>
+</aside><header>
+  <button class="menu-button" onclick="openMenu()">☰</button>
+  <div class="brand">
+    <h2>ACHIEVERS LIGHT PLACE</h2>
+    <p>QUALITY. STYLE. RELIABILITY.</p>
+  </div>
+</header><nav>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('products',this)">Products</button>
+  <button onclick="showPage('cart',this)">Cart (<span id="count">0</span>)</button>
+</nav><main><section class="page active" id="home">
+  <div class="hero">
+    <h1>WELCOME TO ACHIEVERS LIGHT PLACE</h1>
+    <p>Bringing elegance, quality and style into your spaces.</p>
+    <br>
+    <p class="gold">QUALITY. STYLE. RELIABILITY.</p>
+    <br>
+    <button class="action" onclick="showPage('products')">Explore Products</button>
+  </div>  <div class="section" id="about">
+    <h2>About Us</h2>
+    <p>We provide quality lighting products and solutions for homes, offices and other spaces.</p>
+    <br>
+    <h3>Our Mission</h3>
+    <p>To provide quality lighting products with excellent customer service.</p>
+    <br>
+    <h3>Our Values</h3>
+    <p>Quality, style, reliability and customer satisfaction.</p>
+  </div>  <div class="section" id="locations">
+    <h2>Our Locations</h2>
+    <div class="card">
+      <h3>Branch 1</h3>
+      <p>No. 12 Emekuku, Port Harcourt, Rivers State.</p>
+    </div>
+    <div class="card">
+      <h3>Branch 2</h3>
+      <p>No. 39 Okija, Port Harcourt, Rivers State.</p>
+    </div>
+  </div>  <div class="section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="card">
+      <p>08068607724</p>
+      <br>
+      <p>08033385583</p>
+      <br>
+      <a href="https://wa.me/2348068607724">Chat with us on WhatsApp</a>
+    </div>
+  </div>
+</section><section class="page" id="products">
+  <h1>OUR PRODUCTS</h1>
+  <p style="margin:15px 0">Contact us for prices and availability.</p>
+  <div class="products-grid" id="productList"></div>
+</section><section class="page" id="cart">
+  <h1>SHOPPING CART</h1>
+  <div id="cartItems" style="margin-top:20px"></div>
+  <h3 id="total" style="margin:20px 0">Total: Contact for Price</h3>
+  <button class="action" onclick="orderWhatsApp()">Order Through WhatsApp</button>
+</section><section class="page" id="signin">
+  <div class="auth-box">
+    <h2>STAFF SIGN IN</h2>
+    <p style="text-align:center;margin-bottom:20px">Choose your account type.</p><div class="role-option">
+  <button class="action" onclick="selectRole('director')">DIRECTOR</button>
+</div>
+<div class="role-option">
+  <button class="action" onclick="selectRole('operative')">SALES OPERATIVE</button>
+</div>
+
+<div id="loginForm" style="display:none">
+  <h3 id="roleTitle" style="margin:20px 0"></h3>
+  <input id="email" type="email" placeholder="Email address" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="action" onclick="signIn()">SIGN IN</button>
+  <p id="authMessage" class="message"></p>
+</div>
+
+<p class="small">Staff access remains locked until secure server-side role verification is configured.</p>
+
+  </div>
+</section><section class="page" id="staff">
+  <div class="auth-box">
+    <h2>ACCOUNT STATUS</h2>
+    <p id="staffMessage"></p>
+    <button class="action" onclick="signOut()">SIGN OUT</button>
+  </div>
+</section></main><footer>
+  <p>© 2026 Achievers Light Place</p>
+  <p class="gold" style="margin-top:8px">QUALITY. STYLE. RELIABILITY.</p>
+</footer><script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkMAchl6IyrYS-MJsE7B7DNMeVdm2uGGw",
+  authDomain: "achievers-light-place-8adc5.firebaseapp.com",
+  projectId: "achievers-light-place-8adc5",
+  storageBucket: "achievers-light-place-8adc5.firebasestorage.app",
+  messagingSenderId: "703102293639",
+  appId: "1:703102293639:web:888f001a17ac2112bc4a22",
+  measurementId: "G-SK6PB34M0C"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let selectedRole = "";
+
+window.selectRole = function(role) {
+  selectedRole = role;
+  document.getElementById("loginForm").style.display = "block";
+  document.getElementById("roleTitle").textContent =
+    role === "director" ? "DIRECTOR LOGIN" : "SALES OPERATIVE LOGIN";
+  document.getElementById("authMessage").textContent = "";
+};
+
+window.signIn = async function() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("authMessage");
+
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    return;
+  }
+
+  message.textContent = "Signing in...";
+
+  try {
+    const credential = await signInWithEmailAndPassword(auth,email,password);
+    const uid = credential.user.uid;
+
+    // This profile lookup is not sufficient authorization.
+    // Server-side role verification must be added before staff features unlock.
+    const profile = await getDoc(doc(db,"staff",uid));
+
+    if (!profile.exists() || profile.data().active !== true) {
+      await firebaseSignOut(auth);
+      message.textContent = "No active staff profile was found.";
+      return;
+    }
+
+    const data = profile.data();
+    const expectedRole = selectedRole === "director" ? "director" : "salesOperative";
+
+    if (data.role !== expectedRole) {
+      await firebaseSignOut(auth);
+      message.textContent = "This account does not have the selected role.";
+      return;
+    }
+
+    // Do not expose staff controls until trusted server-side claims exist.
+    await firebaseSignOut(auth);
+    message.textContent =
+      "Credentials verified, but staff access is not enabled yet. Secure server-side role verification is still required.";
+
+  } catch(error) {
+    message.textContent = "Sign-in failed: " + error.message;
+  }
+};
+
+window.signOut = async function() {
+  await firebaseSignOut(auth);
+  showPage("home");
+};
+
+onAuthStateChanged(auth, user => {
+  // No staff dashboard is unlocked by this client-side listener.
+});
+</script><script>
+const products = [
+  "Chandeliers",
+  "Ceiling Lights",
+  "Wall Brackets",
+  "Decorative Lighting",
+  "LED Lights",
+  "Modern Lighting",
+  "Interior Lighting",
+  "Exterior Lighting"
+];
+
+let cart = [];
+
+function openMenu() {
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("overlay").classList.add("show");
+}
+
+function closeMenu() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
+}
+
+function showPage(id,button) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+
+  const ids=["home","products","cart"];
+  const index=ids.indexOf(id);
+  if(index>=0) document.querySelectorAll("nav button")[index].classList.add("active");
+
+  closeMenu();
+  window.scrollTo(0,0);
+  if(id==="cart") displayCart();
+}
+
+function goSection(id) {
+  showPage("home");
+  setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:"smooth"}),100);
+}
+
+function displayProducts() {
+  document.getElementById("productList").innerHTML=products.map((p,i)=>`
+    <div class="product-card">
+      <h3>${p}</h3>
+      <p>Price: <span class="gold">Contact for Price</span></p>
+      <button class="action" onclick="addToCart(${i})">Add to Cart</button>
+    </div>
+  `).join("");
+}
+
+function addToCart(i) {
+  cart.push(products[i]);
+  document.getElementById("count").textContent=cart.length;
+  alert(products[i]+" added to cart!");
+}
+
+function removeItem(i) {
+  cart.splice(i,1);
+  document.getElementById("count").textContent=cart.length;
+  displayCart();
+}
+
+function displayCart() {
+  const box=document.getElementById("cartItems");
+
+  if(!cart.length) {
+    box.innerHTML="<p>Your cart is empty.</p>";
+    return;
+  }
+
+  box.innerHTML=cart.map((p,i)=>`
+    <div class="cart-item">
+      <span>${p}</span>
+      <button class="remove" onclick="removeItem(${i})">Remove</button>
+    </div>
+  `).join("");
+}
+
+function orderWhatsApp() {
+  if(!cart.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  const message="Hello Achievers Light Place. I would like to enquire about:\n\n"+
+    cart.map(p=>"- "+p).join("\n")+
+    "\n\nPlease provide prices and availability.";
+
+  window.open(
+    "https://wa.me/2348068607724?text="+encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeMenu();
+});
+
+displayProducts();
+</script></body>
+</html>
