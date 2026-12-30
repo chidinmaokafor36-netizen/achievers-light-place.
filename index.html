@@ -1,20 +1,30 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Achievers Light Place</title><style>
+<title>Achievers Light Place</title>
+
+<style>
 :root {
   --black:#080808;
   --gold:#d4af37;
   --white:#fff;
   --gray:#181818;
 }
-* {box-sizing:border-box;margin:0;padding:0}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
 body {
   background:var(--black);
   color:var(--white);
   font-family:Arial,sans-serif;
 }
+
 header {
   display:flex;
   align-items:center;
@@ -26,6 +36,7 @@ header {
   top:0;
   z-index:10;
 }
+
 .menu-button {
   background:none;
   border:1px solid var(--gold);
@@ -35,9 +46,11 @@ header {
   height:45px;
   border-radius:7px;
 }
+
 .brand {flex:1}
 .brand h2 {color:var(--gold);font-size:17px}
 .brand p {font-size:10px;letter-spacing:2px;margin-top:4px}
+
 nav {
   display:flex;
   justify-content:center;
@@ -45,6 +58,7 @@ nav {
   padding:12px;
   background:#111;
 }
+
 nav button {
   padding:10px 15px;
   background:transparent;
@@ -52,12 +66,20 @@ nav button {
   border:1px solid var(--gold);
   border-radius:5px;
 }
+
 nav button.active {
   background:var(--gold);
   color:black;
 }
-.page {display:none;padding:25px 16px;min-height:70vh}
+
+.page {
+  display:none;
+  padding:25px 16px;
+  min-height:70vh;
+}
+
 .page.active {display:block}
+
 .hero {
   text-align:center;
   padding:65px 15px;
@@ -65,11 +87,13 @@ nav button.active {
   border:1px solid #333;
   border-radius:12px;
 }
+
 h1,h2,h3,.gold {color:var(--gold)}
 .hero h1 {font-size:29px;margin-bottom:15px}
 .hero p,.section p {line-height:1.8}
 .section {padding:35px 5px;border-bottom:1px solid #333}
 .section h2 {margin-bottom:15px}
+
 .card,.product-card {
   background:var(--gray);
   border:1px solid #444;
@@ -77,6 +101,7 @@ h1,h2,h3,.gold {color:var(--gold)}
   border-radius:10px;
   margin:15px 0;
 }
+
 .action {
   background:var(--gold);
   color:black;
@@ -86,13 +111,21 @@ h1,h2,h3,.gold {color:var(--gold)}
   font-weight:bold;
   cursor:pointer;
 }
+
+.action:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .products-grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:15px;
 }
+
 .product-card h3 {margin-bottom:12px}
 .product-card p {margin-bottom:15px}
+
 .cart-item {
   background:var(--gray);
   padding:15px;
@@ -102,6 +135,7 @@ h1,h2,h3,.gold {color:var(--gold)}
   gap:10px;
   border-radius:8px;
 }
+
 .remove {
   background:#a32121;
   color:white;
@@ -109,12 +143,14 @@ h1,h2,h3,.gold {color:var(--gold)}
   padding:8px;
   border-radius:5px;
 }
+
 footer {
   text-align:center;
   padding:25px;
   background:#000;
   border-top:1px solid var(--gold);
 }
+
 a {color:var(--gold);text-decoration:none}
 
 .overlay {
@@ -124,7 +160,9 @@ a {color:var(--gold);text-decoration:none}
   background:#000b;
   z-index:19;
 }
+
 .overlay.show {display:block}
+
 .sidebar {
   position:fixed;
   top:0;
@@ -137,7 +175,9 @@ a {color:var(--gold);text-decoration:none}
   padding:20px;
   transition:left .3s;
 }
+
 .sidebar.open {left:0}
+
 .menu-link {
   display:block;
   width:100%;
@@ -149,6 +189,7 @@ a {color:var(--gold);text-decoration:none}
   text-align:left;
   font-size:16px;
 }
+
 .close-menu {
   float:right;
   background:none;
@@ -156,15 +197,21 @@ a {color:var(--gold);text-decoration:none}
   color:white;
   font-size:28px;
 }
+
 .auth-box {
-  max-width:430px;
+  max-width:600px;
   margin:25px auto;
   padding:25px;
   background:var(--gray);
   border:1px solid var(--gold);
   border-radius:12px;
 }
-.auth-box h2 {text-align:center;margin-bottom:20px}
+
+.auth-box h2 {
+  text-align:center;
+  margin-bottom:20px;
+}
+
 .auth-box input {
   width:100%;
   padding:14px;
@@ -174,114 +221,286 @@ a {color:var(--gold);text-decoration:none}
   color:white;
   border-radius:5px;
 }
+
 .auth-box button {width:100%;margin-top:12px}
 .auth-box .role-option {margin:10px 0}
 .message {margin-top:15px;line-height:1.5}
 .small {font-size:13px;color:#bbb;margin-top:15px}
+
+.dashboard-panel {
+  background:#101010;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.dashboard-panel h3 {
+  margin-bottom:15px;
+}
+
+.status-box {
+  padding:15px;
+  background:#080808;
+  border:1px solid #444;
+  border-radius:6px;
+  margin:15px 0;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.table-list {
+  margin-top:15px;
+  padding-left:20px;
+  line-height:2;
+}
+
+.table-list li {
+  color:#fff;
+}
+
 @media(max-width:480px) {
   .brand h2 {font-size:14px}
   nav button {padding:9px 12px;font-size:13px}
 }
-</style></head><body><div class="overlay" id="overlay" onclick="closeMenu()"></div><aside class="sidebar" id="sidebar">
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
   <button class="close-menu" onclick="closeMenu()">×</button>
-  <h2 style="margin:25px 0;color:var(--gold)">ACHIEVERS MENU</h2>
+
+  <h2 style="margin:25px 0;color:var(--gold)">
+    ACHIEVERS MENU
+  </h2>
+
   <button class="menu-link" onclick="showPage('signin')">Sign In</button>
   <button class="menu-link" onclick="showPage('home')">Home</button>
   <button class="menu-link" onclick="showPage('products')">Products</button>
   <button class="menu-link" onclick="showPage('cart')">Shopping Cart</button>
+
   <hr style="margin:15px 0;border-color:#333">
+
   <button class="menu-link" onclick="goSection('about')">About Us</button>
   <button class="menu-link" onclick="goSection('locations')">Locations</button>
   <button class="menu-link" onclick="goSection('contact')">Contact</button>
-</aside><header>
+</aside>
+
+<header>
   <button class="menu-button" onclick="openMenu()">☰</button>
+
   <div class="brand">
     <h2>ACHIEVERS LIGHT PLACE</h2>
     <p>QUALITY. STYLE. RELIABILITY.</p>
   </div>
-</header><nav>
+</header>
+
+<nav>
   <button class="active" onclick="showPage('home')">Home</button>
   <button onclick="showPage('products')">Products</button>
-  <button onclick="showPage('cart')">Cart (<span id="count">0</span>)</button>
-</nav><main><section class="page active" id="home">
+  <button onclick="showPage('cart')">
+    Cart (<span id="count">0</span>)
+  </button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+
   <div class="hero">
     <h1>WELCOME TO ACHIEVERS LIGHT PLACE</h1>
     <p>Bringing elegance, quality and style into your spaces.</p>
     <br>
     <p class="gold">QUALITY. STYLE. RELIABILITY.</p>
     <br>
-    <button class="action" onclick="showPage('products')">Explore Products</button>
-  </div>  <div class="section" id="about">
+    <button class="action" onclick="showPage('products')">
+      Explore Products
+    </button>
+  </div>
+
+  <div class="section" id="about">
     <h2>About Us</h2>
     <p>We provide quality lighting products and solutions for homes, offices and other spaces.</p>
     <br>
+
     <h3>Our Mission</h3>
     <p>To provide quality lighting products with excellent customer service.</p>
     <br>
+
     <h3>Our Values</h3>
     <p>Quality, style, reliability and customer satisfaction.</p>
-  </div>  <div class="section" id="locations">
+  </div>
+
+  <div class="section" id="locations">
     <h2>Our Locations</h2>
+
     <div class="card">
       <h3>Branch 1</h3>
       <p>No. 12 Emekuku, Port Harcourt, Rivers State.</p>
     </div>
+
     <div class="card">
       <h3>Branch 2</h3>
       <p>No. 39 Okija, Port Harcourt, Rivers State.</p>
     </div>
-  </div>  <div class="section" id="contact">
+  </div>
+
+  <div class="section" id="contact">
     <h2>Contact Us</h2>
+
     <div class="card">
       <p>08068607724</p>
       <br>
       <p>08033385583</p>
       <br>
-      <a href="https://wa.me/2348068607724">Chat with us on WhatsApp</a>
+      <a href="https://wa.me/2348068607724">
+        Chat with us on WhatsApp
+      </a>
     </div>
   </div>
-</section><section class="page" id="products">
+
+</section>
+
+<section class="page" id="products">
   <h1>OUR PRODUCTS</h1>
-  <p style="margin:15px 0">Contact us for prices and availability.</p>
+  <p style="margin:15px 0">
+    Contact us for prices and availability.
+  </p>
+
   <div class="products-grid" id="productList"></div>
-</section><section class="page" id="cart">
+</section>
+
+<section class="page" id="cart">
   <h1>SHOPPING CART</h1>
+
   <div id="cartItems" style="margin-top:20px"></div>
-  <h3 id="total" style="margin:20px 0">Total: Contact for Price</h3>
-  <button class="action" onclick="orderWhatsApp()">Order Through WhatsApp</button>
-</section><section class="page" id="signin">
+
+  <h3 id="total" style="margin:20px 0">
+    Total: Contact for Price
+  </h3>
+
+  <button class="action" onclick="orderWhatsApp()">
+    Order Through WhatsApp
+  </button>
+</section>
+
+<section class="page" id="signin">
+
   <div class="auth-box">
     <h2>STAFF SIGN IN</h2>
-    <p style="text-align:center;margin-bottom:20px">Choose your account type.</p><div class="role-option">
-  <button class="action" onclick="selectRole('director')">DIRECTOR</button>
-</div>
 
-<div class="role-option">
-  <button class="action" onclick="selectRole('operative')">SALES OPERATIVE</button>
-</div>
+    <p style="text-align:center;margin-bottom:20px">
+      Choose your account type.
+    </p>
 
-<div id="loginForm" style="display:none">
-  <h3 id="roleTitle" style="margin:20px 0"></h3>
-  <input id="email" type="email" placeholder="Email address" autocomplete="username">
-  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-  <button class="action" onclick="signIn()">SIGN IN</button>
-  <p id="authMessage" class="message"></p>
-</div>
+    <div class="role-option">
+      <button class="action" onclick="selectRole('director')">
+        DIRECTOR
+      </button>
+    </div>
 
-<p class="small">Secure staff authentication powered by Firebase and Cloudflare.</p>
+    <div class="role-option">
+      <button class="action" onclick="selectRole('operative')">
+        SALES OPERATIVE
+      </button>
+    </div>
+
+    <div id="loginForm" style="display:none">
+
+      <h3 id="roleTitle" style="margin:20px 0"></h3>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email address"
+        autocomplete="username"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
+
+      <button class="action" onclick="signIn()">
+        SIGN IN
+      </button>
+
+      <p id="authMessage" class="message"></p>
+
+    </div>
+
+    <p class="small">
+      Secure staff authentication powered by Firebase and Cloudflare.
+    </p>
 
   </div>
-</section><section class="page" id="staff">
+
+</section>
+
+<section class="page" id="staff">
+
   <div class="auth-box">
+
     <h2 id="staffTitle">STAFF ACCOUNT</h2>
+
     <p id="staffMessage"></p>
+
     <p id="staffBranch" style="margin-top:12px"></p>
-    <button class="action" onclick="signOut()">SIGN OUT</button>
+
+    <!-- DIRECTOR DATABASE TOOLS -->
+
+    <div id="directorTools" style="display:none">
+
+      <div class="dashboard-panel">
+
+        <h3>DATABASE MANAGEMENT</h3>
+
+        <p>
+          Check the connection between the website API and the business database.
+        </p>
+
+        <div class="status-box" id="dbStatus">
+          Database connection has not been tested.
+        </div>
+
+        <button
+          class="action"
+          id="dbTestButton"
+          onclick="testDatabase()"
+        >
+          TEST DATABASE CONNECTION
+        </button>
+
+        <div id="dbTables"></div>
+
+      </div>
+
+    </div>
+
+    <button class="action" onclick="signOut()">
+      SIGN OUT
+    </button>
+
   </div>
-</section></main><footer>
+
+</section>
+
+</main>
+
+<footer>
   <p>© 2026 Achievers Light Place</p>
-  <p class="gold" style="margin-top:8px">QUALITY. STYLE. RELIABILITY.</p>
-</footer><script type="module">
+
+  <p class="gold" style="margin-top:8px">
+    QUALITY. STYLE. RELIABILITY.
+  </p>
+</footer>
+
+<script type="module">
 
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -309,8 +528,10 @@ const API_URL =
   "https://achievers-light-place-api.chidinmaokafor36.workers.dev";
 
 let selectedRole = "";
+let currentIdToken = "";
 
 window.selectRole = function(role) {
+
   selectedRole = role;
 
   document.getElementById("loginForm").style.display = "block";
@@ -321,21 +542,32 @@ window.selectRole = function(role) {
       : "SALES OPERATIVE LOGIN";
 
   document.getElementById("authMessage").textContent = "";
+
 };
 
 window.signIn = async function() {
+
   const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const message = document.getElementById("authMessage");
+
+  const password =
+    document.getElementById("password").value;
+
+  const message =
+    document.getElementById("authMessage");
 
   if (!email || !password) {
-    message.textContent = "Enter your email and password.";
+
+    message.textContent =
+      "Enter your email and password.";
+
     return;
+
   }
 
   message.textContent = "Verifying your account...";
 
   try {
+
     const credential = await signInWithEmailAndPassword(
       auth,
       email,
@@ -345,20 +577,26 @@ window.signIn = async function() {
     const token = await credential.user.getIdToken();
 
     const response = await fetch(`${API_URL}/session`, {
+
       method: "POST",
+
       headers: {
         "Content-Type": "application/json",
         "Authorization": `Bearer ${token}`
       },
+
       body: JSON.stringify({})
+
     });
 
     const result = await response.json();
 
     if (!response.ok || !result.success) {
+
       throw new Error(
         result.error || "Staff verification failed."
       );
+
     }
 
     const expectedRole =
@@ -367,8 +605,15 @@ window.signIn = async function() {
         : "salesOperative";
 
     if (result.role !== expectedRole) {
-      throw new Error("This account does not have the selected role.");
+
+      throw new Error(
+        "This account does not have the selected role."
+      );
+
     }
+
+    // Save the verified session token for dashboard requests.
+    currentIdToken = token;
 
     document.getElementById("staffTitle").textContent =
       result.role === "director"
@@ -381,24 +626,166 @@ window.signIn = async function() {
     document.getElementById("staffBranch").textContent =
       "Assigned branch: " + (result.branch || "Not specified");
 
+    // Only the Director sees the database tools.
+    document.getElementById("directorTools").style.display =
+      result.role === "director" ? "block" : "none";
+
+    document.getElementById("dbStatus").textContent =
+      "Database connection has not been tested.";
+
+    document.getElementById("dbTables").innerHTML = "";
+
     showPage("staff");
 
   } catch(error) {
+
+    currentIdToken = "";
+
     await firebaseSignOut(auth).catch(() => {});
 
     message.textContent =
       "Sign-in failed: " + error.message;
+
   }
+
+};
+
+// DIRECTOR DATABASE CONNECTION TEST
+
+window.testDatabase = async function() {
+
+  const status =
+    document.getElementById("dbStatus");
+
+  const tables =
+    document.getElementById("dbTables");
+
+  const button =
+    document.getElementById("dbTestButton");
+
+  if (!currentIdToken) {
+
+    status.textContent =
+      "Authentication required. Please sign in again.";
+
+    return;
+
+  }
+
+  status.textContent =
+    "Connecting to the business database...";
+
+  tables.innerHTML = "";
+
+  button.disabled = true;
+  button.textContent = "TESTING CONNECTION...";
+
+  try {
+
+    const response = await fetch(`${API_URL}/db-test`, {
+
+      method: "GET",
+
+      headers: {
+        "Authorization": `Bearer ${currentIdToken}`
+      }
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+      throw new Error(
+        result.error || "Database connection failed."
+      );
+
+    }
+
+    if (result.database !== "connected") {
+
+      throw new Error("Database did not confirm its connection.");
+
+    }
+
+    status.innerHTML = `
+      <strong style="color:#4caf50">
+        DATABASE CONNECTED SUCCESSFULLY
+      </strong>
+      <br>
+      Your database responded successfully.
+    `;
+
+    if (Array.isArray(result.tables)) {
+
+      if (result.tables.length > 0) {
+
+        tables.innerHTML = `
+          <h3 style="margin-top:20px">
+            DATABASE TABLES
+          </h3>
+
+          <ul class="table-list">
+            ${result.tables.map(table => `
+              <li>${String(table)}</li>
+            `).join("")}
+          </ul>
+        `;
+
+      } else {
+
+        tables.innerHTML =
+          "<p style='margin-top:15px'>No tables were returned.</p>";
+
+      }
+
+    }
+
+  } catch(error) {
+
+    status.innerHTML = `
+      <strong style="color:#ff6666">
+        DATABASE CONNECTION FAILED
+      </strong>
+      <br>
+      ${error.message}
+    `;
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent =
+      "TEST DATABASE CONNECTION";
+
+  }
+
 };
 
 window.signOut = async function() {
+
+  currentIdToken = "";
+
   await firebaseSignOut(auth);
+
   document.getElementById("email").value = "";
   document.getElementById("password").value = "";
+
+  document.getElementById("directorTools").style.display =
+    "none";
+
+  document.getElementById("dbTables").innerHTML = "";
+
+  document.getElementById("dbStatus").textContent =
+    "Database connection has not been tested.";
+
   showPage("home");
+
 };
 
-</script><script>
+</script>
+
+<script>
 
 const products = [
   "Chandeliers",
@@ -414,16 +801,23 @@ const products = [
 let cart = [];
 
 function openMenu() {
+
   document.getElementById("sidebar").classList.add("open");
+
   document.getElementById("overlay").classList.add("show");
+
 }
 
 function closeMenu() {
+
   document.getElementById("sidebar").classList.remove("open");
+
   document.getElementById("overlay").classList.remove("show");
+
 }
 
 function showPage(id) {
+
   document.querySelectorAll(".page").forEach(p =>
     p.classList.remove("active")
   );
@@ -435,94 +829,1131 @@ function showPage(id) {
   );
 
   const ids = ["home","products","cart"];
+
   const index = ids.indexOf(id);
 
   if(index >= 0) {
-    document.querySelectorAll("nav button")[index].classList.add("active");
+
+    document.querySelectorAll("nav button")[index]
+      .classList.add("active");
+
   }
 
   closeMenu();
+
   window.scrollTo(0,0);
 
   if(id === "cart") displayCart();
+
 }
 
 function goSection(id) {
+
   showPage("home");
 
   setTimeout(() => {
+
     document.getElementById(id).scrollIntoView({
       behavior:"smooth"
     });
+
   },100);
+
 }
 
 function displayProducts() {
+
   document.getElementById("productList").innerHTML =
+
     products.map((p,i) => `
+
       <div class="product-card">
+
         <h3>${p}</h3>
-        <p>Price: <span class="gold">Contact for Price</span></p>
+
+        <p>
+          Price:
+          <span class="gold">Contact for Price</span>
+        </p>
+
         <button class="action" onclick="addToCart(${i})">
           Add to Cart
         </button>
+
       </div>
+
     `).join("");
+
 }
 
 function addToCart(i) {
+
   cart.push(products[i]);
-  document.getElementById("count").textContent = cart.length;
+
+  document.getElementById("count").textContent =
+    cart.length;
+
   alert(products[i] + " added to cart!");
+
 }
 
 function removeItem(i) {
+
   cart.splice(i,1);
-  document.getElementById("count").textContent = cart.length;
+
+  document.getElementById("count").textContent =
+    cart.length;
+
   displayCart();
+
 }
 
 function displayCart() {
-  const box = document.getElementById("cartItems");
+
+  const box =
+    document.getElementById("cartItems");
 
   if(!cart.length) {
+
     box.innerHTML = "<p>Your cart is empty.</p>";
+
     return;
+
   }
 
   box.innerHTML = cart.map((p,i) => `
+
     <div class="cart-item">
+
       <span>${p}</span>
+
       <button class="remove" onclick="removeItem(${i})">
         Remove
       </button>
+
     </div>
+
   `).join("");
+
 }
 
 function orderWhatsApp() {
+
   if(!cart.length) {
+
     alert("Your cart is empty.");
+
     return;
+
   }
 
   const message =
+
     "Hello Achievers Light Place. I would like to enquire about:\n\n" +
+
     cart.map(p => "- " + p).join("\n") +
+
     "\n\nPlease provide prices and availability.";
 
   window.open(
+
     "https://wa.me/2348068607724?text=" +
     encodeURIComponent(message),
+
     "_blank"
+
   );
+
 }
 
 document.addEventListener("keydown", e => {
+
   if(e.key === "Escape") closeMenu();
+
 });
 
 displayProducts();
 
-</script></body>
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievers Light Place</title>
+
+<style>
+:root {
+  --black:#080808;
+  --gold:#d4af37;
+  --white:#fff;
+  --gray:#181818;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px;
+  background:#000;
+  border-bottom:1px solid var(--gold);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.menu-button {
+  background:none;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:25px;
+  width:45px;
+  height:45px;
+  border-radius:7px;
+}
+
+.brand {flex:1}
+.brand h2 {color:var(--gold);font-size:17px}
+.brand p {font-size:10px;letter-spacing:2px;margin-top:4px}
+
+nav {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  padding:12px;
+  background:#111;
+}
+
+nav button {
+  padding:10px 15px;
+  background:transparent;
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:5px;
+}
+
+nav button.active {
+  background:var(--gold);
+  color:black;
+}
+
+.page {
+  display:none;
+  padding:25px 16px;
+  min-height:70vh;
+}
+
+.page.active {display:block}
+
+.hero {
+  text-align:center;
+  padding:65px 15px;
+  background:linear-gradient(135deg,#191919,#000);
+  border:1px solid #333;
+  border-radius:12px;
+}
+
+h1,h2,h3,.gold {color:var(--gold)}
+.hero h1 {font-size:29px;margin-bottom:15px}
+.hero p,.section p {line-height:1.8}
+.section {padding:35px 5px;border-bottom:1px solid #333}
+.section h2 {margin-bottom:15px}
+
+.card,.product-card {
+  background:var(--gray);
+  border:1px solid #444;
+  padding:20px;
+  border-radius:10px;
+  margin:15px 0;
+}
+
+.action {
+  background:var(--gold);
+  color:black;
+  border:0;
+  padding:12px 18px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.action:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.products-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.product-card h3 {margin-bottom:12px}
+.product-card p {margin-bottom:15px}
+
+.cart-item {
+  background:var(--gray);
+  padding:15px;
+  margin:12px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-radius:8px;
+}
+
+.remove {
+  background:#a32121;
+  color:white;
+  border:0;
+  padding:8px;
+  border-radius:5px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background:#000;
+  border-top:1px solid var(--gold);
+}
+
+a {color:var(--gold);text-decoration:none}
+
+.overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  z-index:19;
+}
+
+.overlay.show {display:block}
+
+.sidebar {
+  position:fixed;
+  top:0;
+  left:-290px;
+  width:270px;
+  height:100%;
+  background:#101010;
+  border-right:2px solid var(--gold);
+  z-index:20;
+  padding:20px;
+  transition:left .3s;
+}
+
+.sidebar.open {left:0}
+
+.menu-link {
+  display:block;
+  width:100%;
+  padding:15px;
+  background:none;
+  border:0;
+  border-bottom:1px solid #333;
+  color:white;
+  text-align:left;
+  font-size:16px;
+}
+
+.close-menu {
+  float:right;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
+}
+
+.auth-box {
+  max-width:600px;
+  margin:25px auto;
+  padding:25px;
+  background:var(--gray);
+  border:1px solid var(--gold);
+  border-radius:12px;
+}
+
+.auth-box h2 {
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.auth-box input {
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  background:#080808;
+  border:1px solid #555;
+  color:white;
+  border-radius:5px;
+}
+
+.auth-box button {width:100%;margin-top:12px}
+.auth-box .role-option {margin:10px 0}
+.message {margin-top:15px;line-height:1.5}
+.small {font-size:13px;color:#bbb;margin-top:15px}
+
+.dashboard-panel {
+  background:#101010;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:20px;
+  margin-top:20px;
+}
+
+.dashboard-panel h3 {
+  margin-bottom:15px;
+}
+
+.status-box {
+  padding:15px;
+  background:#080808;
+  border:1px solid #444;
+  border-radius:6px;
+  margin:15px 0;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.table-list {
+  margin-top:15px;
+  padding-left:20px;
+  line-height:2;
+}
+
+.table-list li {
+  color:#fff;
+}
+
+@media(max-width:480px) {
+  .brand h2 {font-size:14px}
+  nav button {padding:9px 12px;font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <button class="close-menu" onclick="closeMenu()">×</button>
+
+  <h2 style="margin:25px 0;color:var(--gold)">
+    ACHIEVERS MENU
+  </h2>
+
+  <button class="menu-link" onclick="showPage('signin')">Sign In</button>
+  <button class="menu-link" onclick="showPage('home')">Home</button>
+  <button class="menu-link" onclick="showPage('products')">Products</button>
+  <button class="menu-link" onclick="showPage('cart')">Shopping Cart</button>
+
+  <hr style="margin:15px 0;border-color:#333">
+
+  <button class="menu-link" onclick="goSection('about')">About Us</button>
+  <button class="menu-link" onclick="goSection('locations')">Locations</button>
+  <button class="menu-link" onclick="goSection('contact')">Contact</button>
+</aside>
+
+<header>
+  <button class="menu-button" onclick="openMenu()">☰</button>
+
+  <div class="brand">
+    <h2>ACHIEVERS LIGHT PLACE</h2>
+    <p>QUALITY. STYLE. RELIABILITY.</p>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home')">Home</button>
+  <button onclick="showPage('products')">Products</button>
+  <button onclick="showPage('cart')">
+    Cart (<span id="count">0</span>)
+  </button>
+</nav>
+
+<main>
+
+<section class="page active" id="home">
+
+  <div class="hero">
+    <h1>WELCOME TO ACHIEVERS LIGHT PLACE</h1>
+    <p>Bringing elegance, quality and style into your spaces.</p>
+    <br>
+    <p class="gold">QUALITY. STYLE. RELIABILITY.</p>
+    <br>
+    <button class="action" onclick="showPage('products')">
+      Explore Products
+    </button>
+  </div>
+
+  <div class="section" id="about">
+    <h2>About Us</h2>
+    <p>We provide quality lighting products and solutions for homes, offices and other spaces.</p>
+    <br>
+
+    <h3>Our Mission</h3>
+    <p>To provide quality lighting products with excellent customer service.</p>
+    <br>
+
+    <h3>Our Values</h3>
+    <p>Quality, style, reliability and customer satisfaction.</p>
+  </div>
+
+  <div class="section" id="locations">
+    <h2>Our Locations</h2>
+
+    <div class="card">
+      <h3>Branch 1</h3>
+      <p>No. 12 Emekuku, Port Harcourt, Rivers State.</p>
+    </div>
+
+    <div class="card">
+      <h3>Branch 2</h3>
+      <p>No. 39 Okija, Port Harcourt, Rivers State.</p>
+    </div>
+  </div>
+
+  <div class="section" id="contact">
+    <h2>Contact Us</h2>
+
+    <div class="card">
+      <p>08068607724</p>
+      <br>
+      <p>08033385583</p>
+      <br>
+      <a href="https://wa.me/2348068607724">
+        Chat with us on WhatsApp
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<section class="page" id="products">
+  <h1>OUR PRODUCTS</h1>
+  <p style="margin:15px 0">
+    Contact us for prices and availability.
+  </p>
+
+  <div class="products-grid" id="productList"></div>
+</section>
+
+<section class="page" id="cart">
+  <h1>SHOPPING CART</h1>
+
+  <div id="cartItems" style="margin-top:20px"></div>
+
+  <h3 id="total" style="margin:20px 0">
+    Total: Contact for Price
+  </h3>
+
+  <button class="action" onclick="orderWhatsApp()">
+    Order Through WhatsApp
+  </button>
+</section>
+
+<section class="page" id="signin">
+
+  <div class="auth-box">
+    <h2>STAFF SIGN IN</h2>
+
+    <p style="text-align:center;margin-bottom:20px">
+      Choose your account type.
+    </p>
+
+    <div class="role-option">
+      <button class="action" onclick="selectRole('director')">
+        DIRECTOR
+      </button>
+    </div>
+
+    <div class="role-option">
+      <button class="action" onclick="selectRole('operative')">
+        SALES OPERATIVE
+      </button>
+    </div>
+
+    <div id="loginForm" style="display:none">
+
+      <h3 id="roleTitle" style="margin:20px 0"></h3>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email address"
+        autocomplete="username"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
+
+      <button class="action" onclick="signIn()">
+        SIGN IN
+      </button>
+
+      <p id="authMessage" class="message"></p>
+
+    </div>
+
+    <p class="small">
+      Secure staff authentication powered by Firebase and Cloudflare.
+    </p>
+
+  </div>
+
+</section>
+
+<section class="page" id="staff">
+
+  <div class="auth-box">
+
+    <h2 id="staffTitle">STAFF ACCOUNT</h2>
+
+    <p id="staffMessage"></p>
+
+    <p id="staffBranch" style="margin-top:12px"></p>
+
+    <!-- DIRECTOR DATABASE TOOLS -->
+
+    <div id="directorTools" style="display:none">
+
+      <div class="dashboard-panel">
+
+        <h3>DATABASE MANAGEMENT</h3>
+
+        <p>
+          Check the connection between the website API and the business database.
+        </p>
+
+        <div class="status-box" id="dbStatus">
+          Database connection has not been tested.
+        </div>
+
+        <button
+          class="action"
+          id="dbTestButton"
+          onclick="testDatabase()"
+        >
+          TEST DATABASE CONNECTION
+        </button>
+
+        <div id="dbTables"></div>
+
+      </div>
+
+    </div>
+
+    <button class="action" onclick="signOut()">
+      SIGN OUT
+    </button>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Achievers Light Place</p>
+
+  <p class="gold" style="margin-top:8px">
+    QUALITY. STYLE. RELIABILITY.
+  </p>
+</footer>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDkMAchl6IyrYS-MJsE7B7DNMeVdm2uGGw",
+  authDomain: "achievers-light-place-8adc5.firebaseapp.com",
+  projectId: "achievers-light-place-8adc5",
+  storageBucket: "achievers-light-place-8adc5.firebasestorage.app",
+  messagingSenderId: "703102293639",
+  appId: "1:703102293639:web:888f001a17ac2112bc4a22",
+  measurementId: "G-SK6PB34M0C"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const API_URL =
+  "https://achievers-light-place-api.chidinmaokafor36.workers.dev";
+
+let selectedRole = "";
+let currentIdToken = "";
+
+window.selectRole = function(role) {
+
+  selectedRole = role;
+
+  document.getElementById("loginForm").style.display = "block";
+
+  document.getElementById("roleTitle").textContent =
+    role === "director"
+      ? "DIRECTOR LOGIN"
+      : "SALES OPERATIVE LOGIN";
+
+  document.getElementById("authMessage").textContent = "";
+
+};
+
+window.signIn = async function() {
+
+  const email = document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  const message =
+    document.getElementById("authMessage");
+
+  if (!email || !password) {
+
+    message.textContent =
+      "Enter your email and password.";
+
+    return;
+
+  }
+
+  message.textContent = "Verifying your account...";
+
+  try {
+
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+
+    const token = await credential.user.getIdToken();
+
+    const response = await fetch(`${API_URL}/session`, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+
+      body: JSON.stringify({})
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+      throw new Error(
+        result.error || "Staff verification failed."
+      );
+
+    }
+
+    const expectedRole =
+      selectedRole === "director"
+        ? "director"
+        : "salesOperative";
+
+    if (result.role !== expectedRole) {
+
+      throw new Error(
+        "This account does not have the selected role."
+      );
+
+    }
+
+    // Save the verified session token for dashboard requests.
+    currentIdToken = token;
+
+    document.getElementById("staffTitle").textContent =
+      result.role === "director"
+        ? "DIRECTOR DASHBOARD"
+        : "SALES OPERATIVE DASHBOARD";
+
+    document.getElementById("staffMessage").textContent =
+      "Welcome! Your staff account has been verified.";
+
+    document.getElementById("staffBranch").textContent =
+      "Assigned branch: " + (result.branch || "Not specified");
+
+    // Only the Director sees the database tools.
+    document.getElementById("directorTools").style.display =
+      result.role === "director" ? "block" : "none";
+
+    document.getElementById("dbStatus").textContent =
+      "Database connection has not been tested.";
+
+    document.getElementById("dbTables").innerHTML = "";
+
+    showPage("staff");
+
+  } catch(error) {
+
+    currentIdToken = "";
+
+    await firebaseSignOut(auth).catch(() => {});
+
+    message.textContent =
+      "Sign-in failed: " + error.message;
+
+  }
+
+};
+
+// DIRECTOR DATABASE CONNECTION TEST
+
+window.testDatabase = async function() {
+
+  const status =
+    document.getElementById("dbStatus");
+
+  const tables =
+    document.getElementById("dbTables");
+
+  const button =
+    document.getElementById("dbTestButton");
+
+  if (!currentIdToken) {
+
+    status.textContent =
+      "Authentication required. Please sign in again.";
+
+    return;
+
+  }
+
+  status.textContent =
+    "Connecting to the business database...";
+
+  tables.innerHTML = "";
+
+  button.disabled = true;
+  button.textContent = "TESTING CONNECTION...";
+
+  try {
+
+    const response = await fetch(`${API_URL}/db-test`, {
+
+      method: "GET",
+
+      headers: {
+        "Authorization": `Bearer ${currentIdToken}`
+      }
+
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+
+      throw new Error(
+        result.error || "Database connection failed."
+      );
+
+    }
+
+    if (result.database !== "connected") {
+
+      throw new Error("Database did not confirm its connection.");
+
+    }
+
+    status.innerHTML = `
+      <strong style="color:#4caf50">
+        DATABASE CONNECTED SUCCESSFULLY
+      </strong>
+      <br>
+      Your database responded successfully.
+    `;
+
+    if (Array.isArray(result.tables)) {
+
+      if (result.tables.length > 0) {
+
+        tables.innerHTML = `
+          <h3 style="margin-top:20px">
+            DATABASE TABLES
+          </h3>
+
+          <ul class="table-list">
+            ${result.tables.map(table => `
+              <li>${String(table)}</li>
+            `).join("")}
+          </ul>
+        `;
+
+      } else {
+
+        tables.innerHTML =
+          "<p style='margin-top:15px'>No tables were returned.</p>";
+
+      }
+
+    }
+
+  } catch(error) {
+
+    status.innerHTML = `
+      <strong style="color:#ff6666">
+        DATABASE CONNECTION FAILED
+      </strong>
+      <br>
+      ${error.message}
+    `;
+
+  } finally {
+
+    button.disabled = false;
+
+    button.textContent =
+      "TEST DATABASE CONNECTION";
+
+  }
+
+};
+
+window.signOut = async function() {
+
+  currentIdToken = "";
+
+  await firebaseSignOut(auth);
+
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
+
+  document.getElementById("directorTools").style.display =
+    "none";
+
+  document.getElementById("dbTables").innerHTML = "";
+
+  document.getElementById("dbStatus").textContent =
+    "Database connection has not been tested.";
+
+  showPage("home");
+
+};
+
+</script>
+
+<script>
+
+const products = [
+  "Chandeliers",
+  "Ceiling Lights",
+  "Wall Brackets",
+  "Decorative Lighting",
+  "LED Lights",
+  "Modern Lighting",
+  "Interior Lighting",
+  "Exterior Lighting"
+];
+
+let cart = [];
+
+function openMenu() {
+
+  document.getElementById("sidebar").classList.add("open");
+
+  document.getElementById("overlay").classList.add("show");
+
+}
+
+function closeMenu() {
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  document.getElementById("overlay").classList.remove("show");
+
+}
+
+function showPage(id) {
+
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  const ids = ["home","products","cart"];
+
+  const index = ids.indexOf(id);
+
+  if(index >= 0) {
+
+    document.querySelectorAll("nav button")[index]
+      .classList.add("active");
+
+  }
+
+  closeMenu();
+
+  window.scrollTo(0,0);
+
+  if(id === "cart") displayCart();
+
+}
+
+function goSection(id) {
+
+  showPage("home");
+
+  setTimeout(() => {
+
+    document.getElementById(id).scrollIntoView({
+      behavior:"smooth"
+    });
+
+  },100);
+
+}
+
+function displayProducts() {
+
+  document.getElementById("productList").innerHTML =
+
+    products.map((p,i) => `
+
+      <div class="product-card">
+
+        <h3>${p}</h3>
+
+        <p>
+          Price:
+          <span class="gold">Contact for Price</span>
+        </p>
+
+        <button class="action" onclick="addToCart(${i})">
+          Add to Cart
+        </button>
+
+      </div>
+
+    `).join("");
+
+}
+
+function addToCart(i) {
+
+  cart.push(products[i]);
+
+  document.getElementById("count").textContent =
+    cart.length;
+
+  alert(products[i] + " added to cart!");
+
+}
+
+function removeItem(i) {
+
+  cart.splice(i,1);
+
+  document.getElementById("count").textContent =
+    cart.length;
+
+  displayCart();
+
+}
+
+function displayCart() {
+
+  const box =
+    document.getElementById("cartItems");
+
+  if(!cart.length) {
+
+    box.innerHTML = "<p>Your cart is empty.</p>";
+
+    return;
+
+  }
+
+  box.innerHTML = cart.map((p,i) => `
+
+    <div class="cart-item">
+
+      <span>${p}</span>
+
+      <button class="remove" onclick="removeItem(${i})">
+        Remove
+      </button>
+
+    </div>
+
+  `).join("");
+
+}
+
+function orderWhatsApp() {
+
+  if(!cart.length) {
+
+    alert("Your cart is empty.");
+
+    return;
+
+  }
+
+  const message =
+
+    "Hello Achievers Light Place. I would like to enquire about:\n\n" +
+
+    cart.map(p => "- " + p).join("\n") +
+
+    "\n\nPlease provide prices and availability.";
+
+  window.open(
+
+    "https://wa.me/2348068607724?text=" +
+    encodeURIComponent(message),
+
+    "_blank"
+
+  );
+
+}
+
+document.addEventListener("keydown", e => {
+
+  if(e.key === "Escape") closeMenu();
+
+});
+
+displayProducts();
+
+</script>
+
+</body>
 </html>
